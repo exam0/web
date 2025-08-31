@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Simple Calculator</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+text-align: center;
+margin-top: 50px;
+background-color: #f0f0f0;
+}
+.calculator {
+width: 500px;
+margin: 0 auto;
+border: 1px solid #ccc;
+padding: 20px;
+background-color: #fff;
+border-radius: 8px;
+box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+.calculator input {
+width: 100%;
+margin-bottom: 10px;
+padding: 10px;
+box-sizing: border-box;
+border: 1px solid #ccc;
+border-radius: 4px;
+font-size: 18px;
+text-align: right;
+}
+.calculator button {
+width: 70px;
+padding: 15px;
+margin: 5px;
+border: none;
+border-radius: 4px;
+cursor: pointer;
+font-size: 18px;
+background-color: #f0f0f0;
+}
+</style>
+</head>
+<body>
+<div class="calculator">
+<input type="text" id="display" readonly>
+<button>7</button>
+<button>8</button>
+<button>9</button>
+<button class="operator">+</button>
+<br>
+<button>4</button>
+<button>5</button>
+<button>6</button>
+<button class="operator">-</button>
+<br>
+<button>1</button>
+<button>2</button>
+<button>3</button>
+<button class="operator">*</button>
+<br>
+<button>0</button>
+<button>.</button>
+<button class="equals">=</button>
+<button class="clear">C</button>
+</div>
+</body>
+</html>

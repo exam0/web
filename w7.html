@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guess the Number</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+background-color: #f4f4f4;
+}
+#game {
+text-align: center;
+}
+</style>
+</head>
+<body>
+<div id="game">
+<h1>Guess the Number</h1>
+<p>Guess a number between 1 and 10:</p>
+<input type="number" id="guessInput" min="1" max="10">
+<button id="submitGuess">Submit Guess</button>
+<p id="result"></p>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+const random = Math.floor(Math.random() * 10) + 1;
+const guessInput = document.getElementById('guessInput');
+const submitGuess = document.getElementById('submitGuess');
+const result = document.getElementById('result');
+function handleGuess() {
+const userGuess = parseInt(guessInput.value);
+if (userGuess === random) {
+result.textContent = 'Congratulations! You guessed the correct number.';
+result.style.color = 'green';
+} else if (userGuess < 1 || userGuess > 10 || isNaN(userGuess)) {
+result.textContent = 'Please enter a number between 1 and 10.';
+result.style.color = 'red';
+} else {
+result.textContent = 'Try again!';
+result.style.color = 'red';
+}
+}
+submitGuess.addEventListener('click', handleGuess);
+});
+</script>
+</body>
+</html>

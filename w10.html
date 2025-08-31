@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+<title>AngularJS Filters in Directives</title>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+<script>
+var app = angular.module('myApp', []);
+// Define a Controller
+app.controller('MainController', function() {
+this.data = {
+text: 'Hello World!',
+number: 123456.789,
+date: new Date(),
+jsonData: { name: 'John Doe', age: 30 }
+};
+});
+// Define a Custom Directive
+app.directive('myDirective', function() {
+return {
+restrict: 'E',
+template: `
+<div>
+<p><strong>Original Text:</strong> {{ ctrl.data.text }}</p>
+<p><strong>Uppercase Text:</strong> {{ ctrl.data.text | uppercase }}</p>
+<p><strong>Formatted Number:</strong> {{ ctrl.data.number | number:2 }}</p>
+<p><strong>Short Date:</strong> {{ ctrl.data.date | date:'shortDate' }}</p>
+<p><strong>JSON Data:</strong> {{ ctrl.data.jsonData | json }}</p>
+<p><strong>Currency Format:</strong> {{ ctrl.data.number | currency:'$' }}</p>
+</div>
+`,
+controller: 'MainController',
+controllerAs: 'ctrl'
+};
+});
+</script>
+</head>
+<body ng-controller="MainController as ctrl">
+<!-- Custom Directive Usage -->
+<div>
+<h3>Custom Directive with Filters</h3>
+<my-directive></my-directive>
+</div>
+</body>
+</html>

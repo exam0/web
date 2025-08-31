@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="loginApp">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Application</title>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+<script>
+// Define the AngularJS module
+var app = angular.module('loginApp', []);
+// Define the LoginController
+app.controller('LoginController', ['$scope', function($scope) {
+// Initialize model variables
+$scope.username = '';
+$scope.password = '';
+$scope.errorMessage = '';
+// Sample credentials for validation
+var validUsername = 'user';
+var validPassword = 'pass';
+// Login function
+$scope.login = function() {
+if ($scope.username === validUsername && $scope.password === validPassword) {
+alert('Login successful!');
+$scope.errorMessage = ''; // Clear error message if login is successful
+} else {
+$scope.errorMessage = 'Invalid username or password. Please try again.';
+}
+};
+}]);
+</script>
+<style>
+body {
+font-family: Arial, sans-serif;
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+background-color: #f4f4f4;
+}
+.login-form {
+background: white;
+padding: 20px;
+border-radius: 5px;
+box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+</style>
+</head>
+<body>
+<div class="login-form" ng-controller="LoginController">
+<h2>Login</h2>
+<form ng-submit="login()">
+<div>
+<label for="username">Username:</label>
+<input type="text" id="username" ng-model="username" required />
+</div>
+<div>
+<label for="password">Password:</label>
+<input type="password" id="password" ng-model="password" required />
+</div>
+<button type="submit">Login</button>
+<p ng-if="errorMessage" style="color: red;">{{ errorMessage }}</p>
+</form>
+</div>
+</body>
+</html>

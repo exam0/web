@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Array Value Check</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+margin: 20px;
+}
+</style>
+</head>
+<body>
+<h1>Check if Array Contains a Specified Value</h1>
+<p id="result"></p>
+<script>
+// Function to check if an array contains a specified value
+function containsValue(array, value) {
+return array.includes(value);
+}
+// Example array and value to check
+const myArray = [1, 2, 3, 4, 5];
+const valueToCheck = 6;
+// Check if the value is in the array and display the result
+const resultElement = document.getElementById('result');
+if (containsValue(myArray, valueToCheck)) {
+resultElement.textContent = `${valueToCheck} is in the array.`;
+} else {
+resultElement.textContent = `${valueToCheck} is not in the array.`;
+}
+</script>
+</body>
+</html>

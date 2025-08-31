@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+<title>AngularJS List Management</title>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+<script>
+// Define the AngularJS module
+var app = angular.module('myApp', []);
+// Define the MainController
+app.controller('MainController', ['$scope', function($scope) {
+$scope.items = []; // Initialize an empty array for items
+$scope.newItem = ''; // Model for the input field
+// Function to add an item
+$scope.addItem = function() {
+if ($scope.newItem) {
+$scope.items.push($scope.newItem); // Add new item to the array
+$scope.newItem = ''; // Clear the input field
+}
+};
+}]);
+</script>
+</head>
+<body ng-controller="MainController">
+<h1>Item List Manager</h1>
+<div>
+<input type="text" ng-model="newItem" placeholder="Enter new item">
+<button ng-click="addItem()">Add Item</button>
+</div>
+<ul>
+<li ng-repeat="item in items">{{ item }}</li>
+</ul>
+</body>
+</html>
